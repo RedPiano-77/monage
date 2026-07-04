@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #3d4451;
+  --accent: #ff8ec9;
+  --accent-hover: #ff6eb8;
+  --accent-secondary: #5dffe7;
+  --income: #00e5a0;
+  --income-bg: #f0fdf8;
+  --income-border: #d4f5ea;
+  --expense: #ff9a9a;
+  --expense-bg: #fff8f8;
+  --expense-border: #ffe0e0;
+  --savings: #74c0fc;
+  --savings-bg: #f4faff;
+  --muted: #8b95a5;
+  --border: #eef0f4;
+  --surface: #ffffff;
+  --surface-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  --header-bg: rgba(255, 255, 255, 0.95);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #141418;
+    --foreground: #f0f2f5;
+    --accent: #ffa8d8;
+    --accent-hover: #ff8ec9;
+    --accent-secondary: #7dfff0;
+    --income: #6dffd4;
+    --income-bg: #152820;
+    --income-border: #2a5045;
+    --expense: #ffb3b3;
+    --expense-bg: #281818;
+    --expense-border: #503030;
+    --savings: #74c0fc;
+    --savings-bg: #152028;
+    --muted: #9aa3b0;
+    --border: #2a2a32;
+    --surface: #1c1c22;
+    --surface-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    --header-bg: rgba(20, 20, 24, 0.95);
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-income: var(--income);
+  --color-income-soft: var(--income-bg);
+  --color-income-border: var(--income-border);
+  --color-expense: var(--expense);
+  --color-expense-soft: var(--expense-bg);
+  --color-expense-border: var(--expense-border);
+  --color-savings: var(--savings);
+  --color-savings-soft: var(--savings-bg);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-surface: var(--surface);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 100% 0%, rgba(93, 255, 231, 0.06), transparent),
+    radial-gradient(ellipse 60% 40% at 0% 100%, rgba(255, 142, 201, 0.05), transparent);
+  background-attachment: fixed;
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app-main {
+  padding-top: max(2rem, env(safe-area-inset-top));
+  padding-bottom: max(2rem, env(safe-area-inset-bottom));
+  padding-left: max(1.5rem, env(safe-area-inset-left));
+  padding-right: max(1.5rem, env(safe-area-inset-right));
+}
+
+.app-header {
+  padding-top: env(safe-area-inset-top);
+  padding-left: max(1.5rem, env(safe-area-inset-left));
+  padding-right: max(1.5rem, env(safe-area-inset-right));
+}
+
+@media (pointer: coarse) {
+  button,
+  select,
+  input,
+  textarea {
+    min-height: 44px;
+  }
+
+  nav a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+.card-surface {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  box-shadow: var(--surface-shadow);
+}
